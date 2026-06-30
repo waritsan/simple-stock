@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PulsePortfolio | Stock cost monitoring</title>
+    <meta
+      name="description"
+      content="Monitor a stock portfolio like cloud spend by comparing current value against last week, last month, 3 months, 6 months, and 1 year."
+    />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <link rel="stylesheet" href="styles.css?v=5" />
+    <script>
+      window.__API_BASE_URL__ = "https://bubyjspsuh.execute-api.us-east-1.amazonaws.com/prod";
+    </script>
+    <script defer src="app.js?v=6"></script>
+  </head>
+  <body>
+    <div class="orb orb-left"></div>
+    <div class="orb orb-right"></div>
+
+    <main class="shell">
+      <section class="top-metrics">
+        <div class="hero-metrics">
+          <article class="metric-card metric-card--accent">
+            <span class="metric-label">Current portfolio value</span>
+            <strong id="portfolio-current">$0</strong>
+            <span id="portfolio-current-note" class="metric-note">Loading demo holdings...</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Compared with selected period</span>
+            <strong id="portfolio-delta">$0</strong>
+            <span id="portfolio-delta-note" class="metric-note">Choose a time window below</span>
+          </article>
+          <article class="metric-card">
+            <span class="metric-label">Largest position</span>
+            <strong id="largest-position">$0</strong>
+            <span id="largest-position-note" class="metric-note">By current market value</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel controls">
+        <div>
+          <p class="section-label">Snapshot selector</p>
+          <h2 id="selected-period-title">Last week</h2>
+          <p id="selected-period-copy" class="summary-copy">
+            Use this lens to compare current portfolio value against a historical point in
+            time.
+          </p>
+        </div>
+
+        <div class="controls-actions">
+          <span id="live-status" class="status-pill">Loading live market data...</span>
+          <button type="button" class="ghost-button" id="refresh-live">Refresh now</button>
+        </div>
+
+        <div class="period-tabs" id="period-tabs" role="tablist" aria-label="Comparison period">
+          <button type="button" class="period-tab is-active" data-period="week">Last week</button>
+          <button type="button" class="period-tab" data-period="month">Last month</button>
+          <button type="button" class="period-tab" data-period="threeMonths">3 months</button>
+          <button type="button" class="period-tab" data-period="sixMonths">6 months</button>
+          <button type="button" class="period-tab" data-period="year">1 year</button>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel portfolio-panel">
+          <div class="panel-head">
+            <div>
+              <p class="section-label">Holdings</p>
+              <h2>Stock-by-stock price comparison</h2>
+            </div>
+            <button type="button" class="ghost-button" id="reset-demo">Reset demo data</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="portfolio-table">
+              <thead>
+                <tr>
+                  <th>Stock</th>
+                  <th class="numeric">Shares</th>
+                  <th class="numeric">Current</th>
+                  <th class="numeric">1w</th>
+                  <th class="numeric">1m</th>
+                  <th class="numeric">3m</th>
+                  <th class="numeric">6m</th>
+                  <th class="numeric">1y</th>
+                </tr>
+              </thead>
+              <tbody id="portfolio-body"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <aside class="side-panel">
+          <section class="summary-card">
+            <p class="section-label">Selected period</p>
+            <h2>Current vs history</h2>
+            <div class="summary-stack">
+              <div>
+                <span class="metric-label">Snapshot value</span>
+                <strong id="selected-period-value">$0</strong>
+              </div>
+              <div>
+                <span class="metric-label">Difference</span>
+                <strong id="selected-period-delta">$0</strong>
+              </div>
+            </div>
+          </section>
+
+          <section class="summary-card summary-card--accent">
+            <p class="section-label">Portfolio ranking</p>
+            <h2>What costs the most right now</h2>
+            <div class="ranking-list" id="ranking-list"></div>
+          </section>
+
+          <section class="summary-card">
+            <p class="section-label">Add holding</p>
+            <h2>Track a new stock</h2>
+            <form id="holding-form" class="holding-form">
+              <label>
+                Stock name or ticker
+                <input name="query" placeholder="AAPL or Apple" required maxlength="64" />
+              </label>
+              <label>
+                Shares
+                <input name="shares" type="number" step="0.01" min="0" placeholder="25" required />
+              </label>
+
+              <button type="submit" class="primary-button">Add stock</button>
+              <p class="helper-text">
+                The app resolves the symbol automatically and pulls live quotes plus recent history.
+              </p>
+            </form>
+          </section>
+        </aside>
+      </section>
+    </main>
+  </body>
+</html>
